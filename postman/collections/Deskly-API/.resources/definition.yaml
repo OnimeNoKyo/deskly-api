@@ -1,0 +1,5 @@
+$kind: collection
+name: Deskly API
+headers:
+  - key: X-API-Key
+    value: demo-key

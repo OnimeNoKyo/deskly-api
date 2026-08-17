@@ -1,0 +1,8 @@
+$kind: http-request
+name: Get Booking
+method: GET
+url: 'http://localhost:4000/bookings/bkg_seed01'
+order: 3000
+headers:
+  - key: X-API-Key
+    value: demo-key

@@ -1,0 +1,10 @@
+panels:
+  - name: uncategorized
+    panelType: 1
+    isUncategorized: true
+    items:
+      - relativePath: postman/collections/Deskly-API
+        elementType: collection
+  - name: uncategorized
+    panelType: 2
+    isUncategorized: true
