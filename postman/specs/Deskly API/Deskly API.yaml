@@ -1,0 +1,111 @@
+openapi: 3.0.0
+info:
+  title: Deskly API
+  version: 1.0.0
+  description: ''
+servers:
+  - url: 'http://localhost:4000'
+paths:
+  /bookings:
+    get:
+      summary: List Bookings
+      parameters:
+        - name: date
+          in: query
+          schema:
+            type: string
+          example: '2026-08-18'
+        - name: deskId
+          in: query
+          schema:
+            type: string
+          example: desk-1
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+      tags:
+        - Bookings
+    post:
+      summary: Create Booking
+      parameters:
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+      tags:
+        - Bookings
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                deskId:
+                  type: string
+                date:
+                  type: string
+                  format: date
+                bookedBy:
+                  type: string
+                  format: email
+            example:
+              deskId: desk-2
+              date: '2026-08-18'
+              bookedBy: you@example.com
+  /bookings/bkg_seed01:
+    get:
+      summary: Get Booking
+      parameters:
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+      tags:
+        - Bookings
+    delete:
+      summary: Delete Booking
+      parameters:
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+      tags:
+        - Bookings
+  /desks:
+    get:
+      summary: List Desks
+      parameters:
+        - name: zone
+          in: query
+          schema:
+            type: string
+          example: north
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+      tags:
+        - Desks
+  /desks/desk-1:
+    get:
+      summary: Get Desk
+      parameters:
+        - name: X-API-Key
+          in: header
+          schema:
+            type: string
+          example: demo-key
+      responses: {}
+      tags:
+        - Desks
